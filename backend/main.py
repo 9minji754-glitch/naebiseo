@@ -32,7 +32,14 @@ PLANETS = {
     "천왕성": 7,
     "해왕성": 8,
 }
-
+# 국가별 화폐 단위 정보
+CURRENCIES = {
+    "한국": "원",
+    "미국": "달러",
+    "일본": "엔",
+    "중국": "위안",
+    "영국": "파운드",
+}
 # 수도 질문 형식
 CAPITAL_QUESTION = re.compile(
     r"(대한민국|한국|미국|일본|중국)(?:\s*의)?\s*수도"
@@ -57,7 +64,12 @@ def chat(data: Question):
 
     # 행성 질문 처리
     for planet, order in PLANETS.items():
-        if question in (f"{planet}는", f"{planet}은"):
+        if planet in question:
             return {"answer": f"{order}번째 행성입니다."}
+
+        # 화폐 질문 처리
+    for country, currency in CURRENCIES.items():
+        if country in question and ("화폐" in question or "통화" in question):
+            return {"answer": f"{currency}입니다."}
 
     return {"answer": "해당 정보가 없습니다."}
